@@ -2,7 +2,7 @@
 
 An end-to-end machine learning project that predicts whether a borrower will default on a loan. It combines an automated preprocessing pipeline, two model families trained methodically, full experiment tracking with **MLflow**, and an interactive **Streamlit** app deployed on **Render**.
 
-**Live demo:** https://YOUR-APP-NAME.onrender.com
+**Live demo:** https://credit-default-mlflow.onrender.com/
 > The app runs on Render's free tier, so it sleeps after 15 minutes without traffic. The first load can take about a minute while it wakes up and trains the two baseline models.
 
 <!-- Add a screenshot: save it as docs/app.png and uncomment the next line -->
