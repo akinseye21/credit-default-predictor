@@ -1,0 +1,30 @@
+# Render Blueprint. Create it with: Dashboard -> New -> Blueprint -> pick your GitHub repo.
+services:
+  - type: web
+    name: credit-default-mlflow
+    runtime: python
+    plan: free                      # free = ephemeral storage, sleeps after 15 idle minutes
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8               # use a version Render lists as supported if this one is rejected
+      - key: AUTO_SEED_BASELINES    # re-create the 2 baseline runs whenever the MLflow store is empty
+        value: "1"
+
+    # ---------------------------------------------------------------------------
+    # OPTION: keep MLflow history across restarts (needs a PAID plan + disk).
+    # 1) change `plan: free` to `plan: starter`
+    # 2) uncomment everything below
+    # ---------------------------------------------------------------------------
+    # disk:
+    #   name: mlflow-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # (and add these two to envVars above)
+    #   - key: MLFLOW_TRACKING_URI
+    #     value: sqlite:////var/data/mlflow.db      # four slashes = absolute path
+    #   - key: MLFLOW_ARTIFACT_ROOT
+    #     value: /var/data/mlartifacts
